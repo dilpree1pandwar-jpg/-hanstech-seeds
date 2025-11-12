@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanstech Seeds Private Limited - Growing the Future with Quality Seeds</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2d6a4f;
+            --light-green: #52b788;
+            --accent-green: #95d5b2;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            background-color: #fff;
+        }
+        
+        .navbar {
+            background-color: var(--primary-green);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: white !important;
+        }
+        
+        .hero-banner {
+            background: linear-gradient(rgba(45, 106, 79, 0.7), rgba(45, 106, 79, 0.7)), url('https://picsum.photos/seed/farmer-seeds/1920/600.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero-banner h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light-green);
+            border-color: var(--light-green);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-green);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        
+        .footer {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+        
+        .footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+        }
+        
+        .page-section {
+            display: none;
+            min-height: 80vh;
+            padding: 50px 0;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .value-card {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .contact-form {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #ced4da;
+            padding: 12px 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.25rem rgba(45, 106, 79, 0.25);
+        }
+        
+        .cart-table {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .checkout-form {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .order-tracking {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tracking-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .tracking-step.active {
+            color: var(--primary-green);
+        }
+        
+        .tracking-step i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .admin-login {
+            max-width: 400px;
+            margin: 100px auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .admin-dashboard {
+            display: none;
+        }
+        
+        .admin-dashboard.active {
+            display: block;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card h3 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .product-form {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .order-table {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .badge-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .badge-pending {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .badge-approved {
+            background-color: #0dcaf0;
+            color: #212529;
+        }
+        
+        .badge-dispatched {
+            background-color: #6f42c1;
+            color: white;
+        }
+        
+        .badge-delivered {
+            background-color: #198754;
+            color: white;
+        }
+        
+        .badge-paid {
+            background-color: #198754;
+            color: white;
+        }
+        
+        .badge-cod {
+            background-color: #fd7e14;
+            color: white;
+        }
+        
+        .filter-section {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .category-pill {
+            padding: 8px 20px;
+            border-radius: 30px;
+            background-color: white;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-pill.active, .category-pill:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+        
+        .powered-by {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 20px;
+        }
+        
+        .powered-by i {
+            color: #ff6b6b;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-banner h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .product-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-seedling me-2"></i>Hanstech Seeds
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="cart">
+                            <i class="fas fa-shopping-cart cart-icon">
+                                <span class="cart-count">0</span>
+                            </i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="order-tracking">Track Order</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="admin-login">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <div class="hero-banner">
+            <div class="container">
+                <h1>Growing the Future with Quality Seeds</h1>
+                <p class="lead mb-4">Trust, Innovation, and Growth in Agriculture</p>
+                <a href="#" class="btn btn-light btn-lg" data-page="products">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h2 class="section-title">Welcome to Hanstech Seeds</h2>
+                    <p class="lead">At Hanstech Seeds Private Limited, we are committed to providing farmers across India with the highest quality seeds that ensure better yields and sustainable farming practices.</p>
+                    <p>With years of experience in agricultural research and development, our team of experts works tirelessly to bring you seeds that are not just high-yielding but also resistant to various pests and diseases.</p>
+                    <p>Our mission is to empower farmers with innovative seed solutions that contribute to food security and agricultural prosperity in India.</p>
+                    <a href="#" class="btn btn-primary mt-3" data-page="about">Learn More About Us</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://picsum.photos/seed/agriculture-field/600/400.jpg" alt="Agriculture Field" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4>Quality Assurance</h4>
+                        <p>All our seeds undergo rigorous quality testing to ensure they meet the highest standards of germination and purity.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4>Research & Innovation</h4>
+                        <p>Our dedicated research team continuously works on developing new varieties that adapt to changing climate conditions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Farmer Support</h4>
+                        <p>We provide comprehensive support to farmers, from selection of appropriate seeds to cultivation guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <h2 class="section-title">About Hanstech Seeds</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h3>Our Mission</h3>
+                    <p class="lead">To provide reliable, high-yielding seeds to farmers across India, contributing to agricultural prosperity and food security.</p>
+                    <p>Hanstech Seeds Private Limited was founded with a vision to revolutionize Indian agriculture through innovative seed technology. We believe that quality seeds are the foundation of successful farming, and our mission is to make these seeds accessible to every farmer in the country.</p>
+                    <p>Our state-of-the-art research facility in Hyderabad is equipped with modern technology to develop, test, and produce seeds that meet the diverse needs of Indian farmers across different agro-climatic zones.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://picsum.photos/seed/seed-research/600/400.jpg" alt="Seed Research" class="img-fluid about-image">
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-lg-4">
+                    <img src="https://picsum.photos/seed/farm-harvest/400/300.jpg" alt="Farm Harvest" class="img-fluid about-image mb-3">
+                </div>
+                <div class="col-lg-4">
+                    <img src="https://picsum.photos/seed/seed-packaging/400/300.jpg" alt="Seed Packaging" class="img-fluid about-image mb-3">
+                </div>
+                <div class="col-lg-4">
+                    <img src="https://picsum.photos/seed/farmer-field/400/300.jpg" alt="Farmer in Field" class="img-fluid about-image mb-3">
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h3>Our Founders</h3>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://picsum.photos/seed/founder1/100/100.jpg" alt="Founder" class="rounded-circle me-3" width="80" height="80">
+                        <div>
+                            <h5 class="mb-0">Dr. Rajesh Kumar</h5>
+                            <p class="mb-0">Managing Director & Chief Agronomist</p>
+                            <small>With over 25 years of experience in agricultural research and seed technology.</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <img src="https://picsum.photos/seed/founder2/100/100.jpg" alt="Co-founder" class="rounded-circle me-3" width="80" height="80">
+                        <div>
+                            <h5 class="mb-0">Smt. Anjali Reddy</h5>
+                            <p class="mb-0">Director & Operations Head</p>
+                            <small>Expert in supply chain management and farmer outreach programs.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3>Our Values</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>Quality First:</strong> Never compromise on seed quality</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>Farmer Centric:</strong> All decisions benefit the farming community</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>Innovation:</strong> Continuously improve through research</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>Sustainability:</strong> Promote environmentally friendly farming</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> <strong>Integrity:</strong> Conduct business with transparency and honesty</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3>Our Achievements</h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h2 class="text-success">500+</h2>
+                                <p>Seed Varieties Developed</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h2 class="text-success">1M+</h2>
+                                <p>Happy Farmers</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h2 class="text-success">25+</h2>
+                                <p>Years of Experience</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="text-center">
+                                <h2 class="text-success">15+</h2>
+                                <p>State Awards</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Page -->
+    <section id="products" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            
+            <div class="filter-section">
+                <h4>Filter by Category</h4>
+                <div class="category-pills">
+                    <div class="category-pill active" data-category="all">All Products</div>
+                    <div class="category-pill" data-category="vegetables">Vegetables</div>
+                    <div class="category-pill" data-category="crops">Crops</div>
+                    <div class="category-pill" data-category="hybrid">Hybrid</div>
+                    <div class="category-pill" data-category="organic">Organic</div>
+                    <div class="category-pill" data-category="special">Special Varieties</div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="priceFilter" class="form-label">Filter by Price</label>
+                        <select class="form-select" id="priceFilter">
+                            <option value="all">All Prices</option>
+                            <option value="0-200">Under ₹200</option>
+                            <option value="200-500">₹200 - ₹500</option>
+                            <option value="500-1000">₹500 - ₹1000</option>
+                            <option value="1000+">Above ₹1000</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="regionFilter" class="form-label">Filter by Region</label>
+                        <select class="form-select" id="regionFilter">
+                            <option value="all">All Regions</option>
+                            <option value="north">North India</option>
+                            <option value="south">South India</option>
+                            <option value="east">East India</option>
+                            <option value="west">West India</option>
+                            <option value="central">Central India</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row" id="productsContainer">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cart" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Shopping Cart</h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-table p-4">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItems">
+                                <!-- Cart items will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                        
+                        <div class="text-center py-4" id="emptyCartMessage" style="display: none;">
+                            <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                            <h4>Your cart is empty</h4>
+                            <p class="text-muted">Add some products to your cart to continue shopping</p>
+                            <a href="#" class="btn btn-primary" data-page="products">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="checkout-form">
+                        <h4 class="mb-4">Order Summary</h4>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span id="shipping">₹50</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Tax (5%)</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5>Total</h5>
+                            <h5 id="total">₹0</h5>
+                        </div>
+                        <button class="btn btn-primary w-100" id="checkoutBtn">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Page -->
+    <section id="checkout" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Checkout</h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <form id="checkoutForm">
+                        <div class="checkout-form mb-4">
+                            <h4 class="mb-4">Billing Information</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label">City</label>
+                                    <input type="text" class="form-control" id="city" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="pincode" class="form-label">Pincode</label>
+                                    <input type="text" class="form-control" id="pincode" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkout-form">
+                            <h4 class="mb-4">Payment Method</h4>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="razorpay" value="razorpay" checked>
+                                <label class="form-check-label" for="razorpay">
+                                    <i class="fas fa-credit-card me-2"></i> Razorpay / UPI / Paytm
+                                </label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod">
+                                <label class="form-check-label" for="cod">
+                                    <i class="fas fa-money-bill-wave me-2"></i> Cash on Delivery
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 mt-4">Place Order</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="checkout-form">
+                        <h4 class="mb-4">Order Summary</h4>
+                        <div id="orderSummary">
+                            <!-- Order summary will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Confirmation Page -->
+    <section id="order-confirmation" class="page-section">
+        <div class="container">
+            <div class="text-center py-5">
+                <i class="fas fa-check-circle text-success fa-5x mb-4"></i>
+                <h2 class="mb-3">Order Confirmed!</h2>
+                <p class="lead mb-4">Thank you for your order. Your order has been successfully placed.</p>
+                <div class="card mx-auto" style="max-width: 500px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Order Details</h5>
+                        <p class="card-text"><strong>Order ID:</strong> <span id="orderId"></span></p>
+                        <p class="card-text"><strong>Date:</strong> <span id="orderDate"></span></p>
+                        <p class="card-text"><strong>Total Amount:</strong> <span id="orderTotal"></span></p>
+                        <p class="card-text"><strong>Payment Method:</strong> <span id="paymentMethod"></span></p>
+                        <p class="card-text"><strong>Estimated Delivery:</strong> 5-7 business days</p>
+                        <hr>
+                        <p class="card-text">You will receive a confirmation email with your order details shortly.</p>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="#" class="btn btn-primary" data-page="order-tracking">Track Order</a>
+                            <a href="#" class="btn btn-outline-primary" data-page="products">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Tracking Page -->
+    <section id="order-tracking" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Track Your Order</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="order-tracking">
+                        <div class="mb-4">
+                            <label for="trackingId" class="form-label">Enter Order ID</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="trackingId" placeholder="e.g., HST-2023-12345">
+                                <button class="btn btn-primary" id="trackOrderBtn">Track Order</button>
+                            </div>
+                        </div>
+                        
+                        <div id="trackingResult" style="display: none;">
+                            <h4 class="mb-4">Order Status</h4>
+                            <div class="tracking-step active" data-step="pending">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h5>Order Placed</h5>
+                                    <p>Your order has been received and is being processed.</p>
+                                    <small id="pendingDate"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="tracking-step" data-step="approved">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Order Approved</h5>
+                                    <p>Your order has been approved and is being prepared for shipment.</p>
+                                    <small id="approvedDate"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="tracking-step" data-step="dispatched">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <h5>Order Dispatched</h5>
+                                    <p>Your order has been dispatched and is on its way to you.</p>
+                                    <small id="dispatchedDate"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="tracking-step" data-step="delivered">
+                                <i class="fas fa-check-double"></i>
+                                <div>
+                                    <h5>Order Delivered</h5>
+                                    <p>Your order has been successfully delivered.</p>
+                                    <small id="deliveredDate"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Login Page -->
+    <section id="admin-login" class="page-section">
+        <div class="admin-login">
+            <div class="text-center mb-4">
+                <i class="fas fa-user-shield fa-3x text-success mb-3"></i>
+                <h3>Admin Login</h3>
+                <p class="text-muted">Enter your credentials to access the admin panel</p>
+            </div>
+            
+            <form id="adminLoginForm">
+                <div class="mb-3">
+                    <label for="adminEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="adminEmail" value="Sahilgarg422@gmail.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="adminPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="adminPassword" value="seeds1234" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+            
+            <div class="alert alert-danger mt-3" id="loginError" style="display: none;">
+                Invalid credentials. Please try again.
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Page -->
+    <section id="admin-dashboard" class="page-section admin-dashboard">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title mb-0">Admin Dashboard</h2>
+                <button class="btn btn-outline-danger" id="logoutBtn">Logout</button>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="totalOrders">0</h2>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="dailySales">0</h2>
+                        <p>Daily Sales</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="totalRevenue">₹0</h2>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h2 id="totalProducts">0</h2>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-box me-2"></i> Manage Products</h3>
+                        
+                        <div class="mb-3">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                                <i class="fas fa-plus me-2"></i>Add New Product
+                            </button>
+                            <button class="btn btn-success ms-2" id="exportProductsBtn">
+                                <i class="fas fa-download me-2"></i>Export CSV
+                            </button>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminProductsList">
+                                    <!-- Products will be dynamically loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-shopping-cart me-2"></i> Manage Orders</h3>
+                        
+                        <div class="mb-3">
+                            <button class="btn btn-primary" id="refreshOrdersBtn">
+                                <i class="fas fa-sync me-2"></i>Refresh Orders
+                            </button>
+                            <button class="btn btn-success ms-2" id="exportOrdersBtn">
+                                <i class="fas fa-download me-2"></i>Export CSV
+                            </button>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminOrdersList">
+                                    <!-- Orders will be dynamically loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="contact-form">
+                        <h4 class="mb-4">Get in Touch</h4>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="contactName" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="contactName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="contactEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactPhone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="contactPhone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                        
+                        <div class="alert alert-success mt-3" id="contactSuccess" style="display: none;">
+                            Your message has been sent successfully. We will get back to you soon.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <h4 class="mb-3">Contact Information</h4>
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-map-marker-alt text-success me-3 mt-1"></i>
+                            <div>
+                                <h5>Address</h5>
+                                <p>3-29 Chaitnyapuri, Dilsukhnagar, Hyderabad-500030<br>Telangana, India</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-envelope text-success me-3 mt-1"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>info@hanstechseeds.in<br>Support@hanstechseeds.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-phone text-success me-3 mt-1"></i>
+                            <div>
+                                <h5>Phone</h5>
+                                <p>+91 8360094569</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-user text-success me-3 mt-1"></i>
+                            <div>
+                                <h5>Contact Person</h5>
+                                <p>Sahil Gaarg</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="mb-3">Location Map</h4>
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.0157498422817!2d78.51650831487844!3d17.36963168807291!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99daeaebd2c7%3A0xcf6153e3f4c5b9b4!2sDilsukhnagar%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1628615482361!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="productName" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="productName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="productCategory" class="form-label">Category</label>
+                                <select class="form-select" id="productCategory" required>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="crops">Crops</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="organic">Organic</option>
+                                    <option value="special">Special Varieties</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="productPrice" class="form-label">Price (₹)</label>
+                                <input type="number" class="form-control" id="productPrice" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="productStock" class="form-label">Stock</label>
+                                <input type="number" class="form-control" id="productStock" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="productRegion" class="form-label">Region</label>
+                                <select class="form-select" id="productRegion" required>
+                                    <option value="all">All Regions</option>
+                                    <option value="north">North India</option>
+                                    <option value="south">South India</option>
+                                    <option value="east">East India</option>
+                                    <option value="west">West India</option>
+                                    <option value="central">Central India</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productImage" class="form-label">Image URL</label>
+                            <input type="text" class="form-control" id="productImage" placeholder="https://example.com/image.jpg">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-seedling me-2"></i>Hanstech Seeds</h5>
+                    <p>Growing the Future with Quality Seeds</p>
+                    <p>Providing reliable, high-yielding seeds to farmers across India.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" data-page="home">Home</a></li>
+                        <li class="mb-2"><a href="#" data-page="about">About Us</a></li>
+                        <li class="mb-2"><a href="#" data-page="products">Products</a></li>
+                        <li class="mb-2"><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <h6>Contact Info</h6>
+                        <p><i class="fas fa-envelope me-2"></i>info@hanstechseeds.in</p>
+                        <p><i class="fas fa-phone me-2"></i>+91 8360094569</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            <div class="text-center">
+                <p>&copy; 2025 Hanstech Seeds Private Limited. All Rights Reserved.</p>
+                <p class="powered-by">Powered by <i class="fas fa-robot"></i> Dilpreet AI 😎</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/918360094569" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Premium Tomato Seeds",
+                category: "vegetables",
+                description: "High-yielding tomato variety suitable for all regions. Disease resistant with excellent fruit quality.",
+                price: 250,
+                stock: 100,
+                region: "all",
+                image: "https://picsum.photos/seed/tomato-seeds/400/300.jpg"
+            },
+            {
+                id: 2,
+                name: "Hybrid Paddy Rice",
+                category: "crops",
+                description: "High-yielding paddy variety with 120 days duration. Suitable for both kharif and rabi seasons.",
+                price: 450,
+                stock: 75,
+                region: "south",
+                image: "https://picsum.photos/seed/paddy-rice/400/300.jpg"
+            },
+            {
+                id: 3,
+                name: "Organic Okra Seeds",
+                category: "organic",
+                description: "Certified organic okra seeds. High germination rate and suitable for organic farming practices.",
+                price: 180,
+                stock: 50,
+                region: "north",
+                image: "https://picsum.photos/seed/okra-seeds/400/300.jpg"
+            },
+            {
+                id: 4,
+                name: "Hybrid Corn Seeds",
+                category: "hybrid",
+                description: "High-yielding hybrid corn with excellent drought tolerance. Suitable for rain-fed areas.",
+                price: 750,
+                stock: 60,
+                region: "central",
+                image: "https://picsum.photos/seed/corn-seeds/400/300.jpg"
+            },
+            {
+                id: 5,
+                name: "Special Bitter Gourd",
+                category: "special",
+                description: "Premium bitter gourd variety with less bitterness and high market demand.",
+                price: 320,
+                stock: 40,
+                region: "east",
+                image: "https://picsum.photos/seed/bitter-gourd/400/300.jpg"
+            },
+            {
+                id: 6,
+                name: "Premium Brinjal Seeds",
+                category: "vegetables",
+                description: "High-quality brinjal seeds with long shelf life. Resistant to common pests and diseases.",
+                price: 200,
+                stock: 80,
+                region: "west",
+                image: "https://picsum.photos/seed/brinjal-seeds/400/300.jpg"
+            },
+            {
+                id: 7,
+                name: "Organic Wheat Seeds",
+                category: "organic",
+                description: "Certified organic wheat seeds with high protein content. Suitable for organic farming.",
+                price: 550,
+                stock: 90,
+                region: "north",
+                image: "https://picsum.photos/seed/wheat-seeds/400/300.jpg"
+            },
+            {
+                id: 8,
+                name: "Hybrid Watermelon",
+                category: "hybrid",
+                description: "Sweet and juicy watermelon variety with high sugar content. Disease resistant.",
+                price: 420,
+                stock: 30,
+                region: "south",
+                image: "https://picsum.photos/seed/watermelon-seeds/400/300.jpg"
+            },
+            {
+                id: 9,
+                name: "Special Chili Variety",
+                category: "special",
+                description: "Premium chili variety with high pungency and long shelf life. High market value.",
+                price: 380,
+                stock: 55,
+                region: "west",
+                image: "https://picsum.photos/seed/chili-seeds/400/300.jpg"
+            }
+        ];
+
+        // Shopping cart
+        let cart = [];
+        
+        // Orders
+        let orders = [];
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load products
+            loadProducts();
+            
+            // Set up navigation
+            setupNavigation();
+            
+            // Set up cart functionality
+            setupCart();
+            
+            // Set up checkout
+            setupCheckout();
+            
+            // Set up order tracking
+            setupOrderTracking();
+            
+            // Set up admin login
+            setupAdminLogin();
+            
+            // Set up contact form
+            setupContactForm();
+            
+            // Set up product filters
+            setupProductFilters();
+            
+            // Load saved data from localStorage
+            loadSavedData();
+        });
+
+        // Navigation setup
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .footer a[data-page]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    if (targetPage) {
+                        showPage(targetPage);
+                    }
+                });
+            });
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Special handling for specific pages
+            if (pageId === 'admin-dashboard') {
+                loadAdminDashboard();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Load products
+        function loadProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'col-lg-4 col-md-6 mb-4 product-item';
+                productCard.setAttribute('data-category', product.category);
+                productCard.setAttribute('data-price', product.price);
+                productCard.setAttribute('data-region', product.region);
+                
+                productCard.innerHTML = `
+                    <div class="card product-card">
+                        <img src="${product.image}" class="card-img-top product-img" alt="${product.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">${product.description}</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="price-tag">₹${product.price}</span>
+                                <span class="badge bg-success">In Stock: ${product.stock}</span>
+                            </div>
+                            <button class="btn btn-primary w-100 add-to-cart-btn" data-id="${product.id}">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+            
+            // Add event listeners to add to cart buttons
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Setup product filters
+        function setupProductFilters() {
+            const categoryPills = document.querySelectorAll('.category-pill');
+            const priceFilter = document.getElementById('priceFilter');
+            const regionFilter = document.getElementById('regionFilter');
+            
+            categoryPills.forEach(pill => {
+                pill.addEventListener('click', function() {
+                    // Update active state
+                    categoryPills.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter products
+                    filterProducts();
+                });
+            });
+            
+            priceFilter.addEventListener('change', filterProducts);
+            regionFilter.addEventListener('change', filterProducts);
+        }
+
+        // Filter products
+        function filterProducts() {
+            const activeCategory = document.querySelector('.category-pill.active').getAttribute('data-category');
+            const priceRange = document.getElementById('priceFilter').value;
+            const region = document.getElementById('regionFilter').value;
+            
+            const productItems = document.querySelectorAll('.product-item');
+            
+            productItems.forEach(item => {
+                const category = item.getAttribute('data-category');
+                const price = parseInt(item.getAttribute('data-price'));
+                const itemRegion = item.getAttribute('data-region');
+                
+                let show = true;
+                
+                // Category filter
+                if (activeCategory !== 'all' && category !== activeCategory) {
+                    show = false;
+                }
+                
+                // Price filter
+                if (priceRange !== 'all') {
+                    if (priceRange === '0-200' && price >= 200) show = false;
+                    if (priceRange === '200-500' && (price < 200 || price >= 500)) show = false;
+                    if (priceRange === '500-1000' && (price < 500 || price >= 1000)) show = false;
+                    if (priceRange === '1000+' && price < 1000) show = false;
+                }
+                
+                // Region filter
+                if (region !== 'all' && itemRegion !== 'all' && itemRegion !== region) {
+                    show = false;
+                }
+                
+                item.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+            
+            updateCartUI();
+            saveData();
+            
+            // Show success message
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.querySelector('.cart-count');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '';
+                emptyCartMessage.style.display = 'block';
+                cartCount.textContent = '0';
+                updateOrderSummary();
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            let totalItems = 0;
+            let html = '';
+            
+            cart.forEach(item => {
+                totalItems += item.quantity;
+                html += `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="${item.image}" alt="${item.name}" class="cart-item-img me-3">
+                                <div>
+                                    <h6 class="mb-0">${item.name}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td>₹${item.price}</td>
+                        <td>
+                            <div class="input-group input-group-sm" style="width: 100px;">
+                                <button class="btn btn-outline-secondary decrement-btn" data-id="${item.id}">-</button>
+                                <input type="text" class="form-control text-center quantity-input" value="${item.quantity}" readonly>
+                                <button class="btn btn-outline-secondary increment-btn" data-id="${item.id}">+</button>
+                            </div>
+                        </td>
+                        <td>₹${item.price * item.quantity}</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger remove-btn" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+            cartCount.textContent = totalItems;
+            
+            // Add event listeners to cart buttons
+            document.querySelectorAll('.increment-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === id);
+                    if (item) {
+                        item.quantity++;
+                        updateCartUI();
+                        saveData();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.decrement-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === id);
+                    if (item && item.quantity > 1) {
+                        item.quantity--;
+                        updateCartUI();
+                        saveData();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    cart = cart.filter(item => item.id !== id);
+                    updateCartUI();
+                    saveData();
+                });
+            });
+            
+            updateOrderSummary();
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = cart.length > 0 ? 50 : 0;
+            const tax = subtotal * 0.05;
+            const total = subtotal + shipping + tax;
+            
+            document.getElementById('subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('shipping').textContent = `₹${shipping}`;
+            document.getElementById('tax').textContent = `₹${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `₹${total.toFixed(2)}`;
+            
+            // Update checkout order summary
+            const orderSummary = document.getElementById('orderSummary');
+            if (orderSummary) {
+                let html = `
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>₹${subtotal}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span>₹${shipping}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax (5%)</span>
+                        <span>₹${tax.toFixed(2)}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <h5>Total</h5>
+                        <h5>₹${total.toFixed(2)}</h5>
+                    </div>
+                `;
+                
+                // Add cart items
+                html += '<h6 class="mb-3">Order Items</h6>';
+                cart.forEach(item => {
+                    html += `
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>${item.name} x ${item.quantity}</span>
+                            <span>₹${item.price * item.quantity}</span>
+                        </div>
+                    `;
+                });
+                
+                orderSummary.innerHTML = html;
+            }
+        }
+
+        // Setup cart
+        function setupCart() {
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function() {
+                    if (cart.length > 0) {
+                        showPage('checkout');
+                    } else {
+                        showToast('Your cart is empty!');
+                    }
+                });
+            }
+        }
+
+        // Setup checkout
+        function setupCheckout() {
+            const checkoutForm = document.getElementById('checkoutForm');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = {
+                        firstName: document.getElementById('firstName').value,
+                        lastName: document.getElementById('lastName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        address: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        pincode: document.getElementById('pincode').value,
+                        paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value
+                    };
+                    
+                    // Calculate totals
+                    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                    const shipping = 50;
+                    const tax = subtotal * 0.05;
+                    const total = subtotal + shipping + tax;
+                    
+                    // Create order
+                    const order = {
+                        id: 'HST-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 10000),
+                        date: new Date().toLocaleDateString(),
+                        customer: `${formData.firstName} ${formData.lastName}`,
+                        email: formData.email,
+                        phone: formData.phone,
+                        address: formData.address,
+                        city: formData.city,
+                        pincode: formData.pincode,
+                        items: [...cart],
+                        subtotal: subtotal,
+                        shipping: shipping,
+                        tax: tax,
+                        total: total,
+                        paymentMethod: formData.paymentMethod,
+                        paymentStatus: formData.paymentMethod === 'cod' ? 'COD' : 'Pending',
+                        status: 'Pending'
+                    };
+                    
+                    // Add to orders
+                    orders.push(order);
+                    
+                    // Clear cart
+                    cart = [];
+                    updateCartUI();
+                    saveData();
+                    
+                    // Show order confirmation
+                    showOrderConfirmation(order);
+                });
+            }
+        }
+
+        // Show order confirmation
+        function showOrderConfirmation(order) {
+            document.getElementById('orderId').textContent = order.id;
+            document.getElementById('orderDate').textContent = order.date;
+            document.getElementById('orderTotal').textContent = '₹' + order.total.toFixed(2);
+            document.getElementById('paymentMethod').textContent = order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online Payment';
+            
+            showPage('order-confirmation');
+        }
+
+        // Setup order tracking
+        function setupOrderTracking() {
+            const trackOrderBtn = document.getElementById('trackOrderBtn');
+            if (trackOrderBtn) {
+                trackOrderBtn.addEventListener('click', function() {
+                    const trackingId = document.getElementById('trackingId').value;
+                    
+                    if (!trackingId) {
+                        showToast('Please enter an order ID');
+                        return;
+                    }
+                    
+                    const order = orders.find(o => o.id === trackingId);
+                    
+                    if (!order) {
+                        showToast('Order not found');
+                        return;
+                    }
+                    
+                    // Show tracking result
+                    const trackingResult = document.getElementById('trackingResult');
+                    trackingResult.style.display = 'block';
+                    
+                    // Update tracking steps based on order status
+                    const steps = ['pending', 'approved', 'dispatched', 'delivered'];
+                    const currentStepIndex = steps.indexOf(order.status.toLowerCase());
+                    
+                    steps.forEach((step, index) => {
+                        const stepElement = document.querySelector(`.tracking-step[data-step="${step}"]`);
+                        if (stepElement) {
+                            if (index <= currentStepIndex) {
+                                stepElement.classList.add('active');
+                            } else {
+                                stepElement.classList.remove('active');
+                            }
+                        }
+                    });
+                    
+                    // Set dates (simulated)
+                    const orderDate = new Date(order.date);
+                    document.getElementById('pendingDate').textContent = orderDate.toLocaleDateString();
+                    
+                    if (currentStepIndex >= 1) {
+                        const approvedDate = new Date(orderDate);
+                        approvedDate.setDate(approvedDate.getDate() + 1);
+                        document.getElementById('approvedDate').textContent = approvedDate.toLocaleDateString();
+                    }
+                    
+                    if (currentStepIndex >= 2) {
+                        const dispatchedDate = new Date(orderDate);
+                        dispatchedDate.setDate(dispatchedDate.getDate() + 2);
+                        document.getElementById('dispatchedDate').textContent = dispatchedDate.toLocaleDateString();
+                    }
+                    
+                    if (currentStepIndex >= 3) {
+                        const deliveredDate = new Date(orderDate);
+                        deliveredDate.setDate(deliveredDate.getDate() + 5);
+                        document.getElementById('deliveredDate').textContent = deliveredDate.toLocaleDateString();
+                    }
+                });
+            }
+        }
+
+        // Setup admin login
+        function setupAdminLogin() {
+            const adminLoginForm = document.getElementById('adminLoginForm');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (adminLoginForm) {
+                adminLoginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const email = document.getElementById('adminEmail').value;
+                    const password = document.getElementById('adminPassword').value;
+                    
+                    if (email === 'Sahilgarg422@gmail.com' && password === 'seeds1234') {
+                        // Login successful
+                        showPage('admin-dashboard');
+                    } else {
+                        // Show error
+                        document.getElementById('loginError').style.display = 'block';
+                    }
+                });
+            }
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    showPage('admin-login');
+                });
+            }
+            
+            // Setup admin product management
+            const saveProductBtn = document.getElementById('saveProductBtn');
+            if (saveProductBtn) {
+                saveProductBtn.addEventListener('click', function() {
+                    const name = document.getElementById('productName').value;
+                    const category = document.getElementById('productCategory').value;
+                    const description = document.getElementById('productDescription').value;
+                    const price = parseInt(document.getElementById('productPrice').value);
+                    const stock = parseInt(document.getElementById('productStock').value);
+                    const region = document.getElementById('productRegion').value;
+                    const image = document.getElementById('productImage').value || `https://picsum.photos/seed/${name.replace(/\s+/g, '-').toLowerCase()}/400/300.jpg`;
+                    
+                    const newProduct = {
+                        id: products.length + 1,
+                        name: name,
+                        category: category,
+                        description: description,
+                        price: price,
+                        stock: stock,
+                        region: region,
+                        image: image
+                    };
+                    
+                    products.push(newProduct);
+                    loadProducts();
+                    loadAdminProducts();
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
+                    modal.hide();
+                    
+                    // Reset form
+                    document.getElementById('addProductForm').reset();
+                    
+                    showToast('Product added successfully!');
+                    saveData();
+                });
+            }
+            
+            // Setup export buttons
+            const exportProductsBtn = document.getElementById('exportProductsBtn');
+            if (exportProductsBtn) {
+                exportProductsBtn.addEventListener('click', function() {
+                    exportToCSV(products, 'products');
+                });
+            }
+            
+            const exportOrdersBtn = document.getElementById('exportOrdersBtn');
+            if (exportOrdersBtn) {
+                exportOrdersBtn.addEventListener('click', function() {
+                    exportToCSV(orders, 'orders');
+                });
+            }
+            
+            const refreshOrdersBtn = document.getElementById('refreshOrdersBtn');
+            if (refreshOrdersBtn) {
+                refreshOrdersBtn.addEventListener('click', function() {
+                    loadAdminOrders();
+                    showToast('Orders refreshed!');
+                });
+            }
+        }
+
+        // Load admin dashboard
+        function loadAdminDashboard() {
+            // Update stats
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('dailySales').textContent = Math.floor(Math.random() * 20) + 5; // Simulated
+            document.getElementById('totalRevenue').textContent = '₹' + orders.reduce((sum, order) => sum + order.total, 0);
+            document.getElementById('totalProducts').textContent = products.length;
+            
+            // Load products and orders
+            loadAdminProducts();
+            loadAdminOrders();
+        }
+
+        // Load admin products
+        function loadAdminProducts() {
+            const adminProductsList = document.getElementById('adminProductsList');
+            if (!adminProductsList) return;
+            
+            let html = '';
+            
+            products.forEach(product => {
+                html += `
+                    <tr>
+                        <td>${product.id}</td>
+                        <td>${product.name}</td>
+                        <td>${product.category}</td>
+                        <td>₹${product.price}</td>
+                        <td>${product.stock}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary edit-product-btn" data-id="${product.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-product-btn" data-id="${product.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            adminProductsList.innerHTML = html;
+            
+            // Add event listeners
+            document.querySelectorAll('.delete-product-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    if (confirm('Are you sure you want to delete this product?')) {
+                        const index = products.findIndex(p => p.id === id);
+                        if (index !== -1) {
+                            products.splice(index, 1);
+                            loadAdminProducts();
+                            loadProducts();
+                            showToast('Product deleted successfully!');
+                            saveData();
+                        }
+                    }
+                });
+            });
+        }
+
+        // Load admin orders
+        function loadAdminOrders() {
+            const adminOrdersList = document.getElementById('adminOrdersList');
+            if (!adminOrdersList) return;
+            
+            let html = '';
+            
+            orders.forEach(order => {
+                const statusClass = `badge-${order.status.toLowerCase()}`;
+                const paymentClass = order.paymentStatus === 'COD' ? 'badge-cod' : 'badge-paid';
+                
+                html += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.customer}</td>
+                        <td>${order.date}</td>
+                        <td>₹${order.total.toFixed(2)}</td>
+                        <td><span class="badge ${statusClass} badge-status">${order.status}</span></td>
+                        <td><span class="badge ${paymentClass} badge-status">${order.paymentStatus}</span></td>
+                        <td>
+                            <select class="form-select form-select-sm update-status-btn" data-id="${order.id}">
+                                <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="Approved" ${order.status === 'Approved' ? 'selected' : ''}>Approved</option>
+                                <option value="Dispatched" ${order.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+                                <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            adminOrdersList.innerHTML = html;
+            
+            // Add event listeners
+            document.querySelectorAll('.update-status-btn').forEach(btn => {
+                btn.addEventListener('change', function() {
+                    const orderId = this.getAttribute('data-id');
+                    const newStatus = this.value;
+                    
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) {
+                        order.status = newStatus;
+                        showToast(`Order status updated to ${newStatus}`);
+                        saveData();
+                    }
+                });
+            });
+        }
+
+        // Setup contact form
+        function setupContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Show success message
+                    document.getElementById('contactSuccess').style.display = 'block';
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('contactSuccess').style.display = 'none';
+                    }, 5000);
+                });
+            }
+        }
+
+        // Export to CSV
+        function exportToCSV(data, filename) {
+            let csv = '';
+            
+            if (filename === 'products') {
+                csv = 'ID,Name,Category,Description,Price,Stock,Region\n';
+                data.forEach(item => {
+                    csv += `${item.id},"${item.name}","${item.category}","${item.description}",${item.price},${item.stock},"${item.region}"\n`;
+                });
+            } else if (filename === 'orders') {
+                csv = 'ID,Customer,Date,Total,Status,Payment\n';
+                data.forEach(item => {
+                    csv += `${item.id},"${item.customer}","${item.date}",${item.total},"${item.status}","${item.paymentStatus}"\n`;
+                });
+            }
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${filename}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showToast(`${filename} exported successfully!`);
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = 'position-fixed bottom-0 end-0 p-3';
+            toast.style.zIndex = '1050';
+            toast.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-header">
+                        <strong class="me-auto">Notification</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('hanstech_cart', JSON.stringify(cart));
+            localStorage.setItem('hanstech_orders', JSON.stringify(orders));
+            localStorage.setItem('hanstech_products', JSON.stringify(products));
+        }
+
+        // Load saved data from localStorage
+        function loadSavedData() {
+            const savedCart = localStorage.getItem('hanstech_cart');
+            const savedOrders = localStorage.getItem('hanstech_orders');
+            const savedProducts = localStorage.getItem('hanstech_products');
+            
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartUI();
+            }
+            
+            if (savedOrders) {
+                orders = JSON.parse(savedOrders);
+            }
+            
+            if (savedProducts) {
+                const savedProductsArray = JSON.parse(savedProducts);
+                // Add new products to the existing ones
+                savedProductsArray.forEach(savedProduct => {
+                    if (!products.find(p => p.id === savedProduct.id)) {
+                        products.push(savedProduct);
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
